@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Banking App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin:0;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background-color:#f2f2f2;
+            font-family:Arial,sans-serif;
+        }
+        .bank-box {
+            background:white;
+            padding:20px;
+            width:90%;
+            max-width:350px;
+            text-align:center;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            margin-bottom:10px;
+        }
+
+        .balance {
+            font-size:22px;
+            margin:15px 0;
+            color:green;
+        }
+
+        input {
+            width:100%;
+            padding:8px;
+            margin-bottom:10px;
+            font-size:16px;
+        }
+
+        button {
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            font-size:16px;
+            cursor:pointer;
+            border:none;
+            border-radius:5px;
+        }
+
+        .deposit {
+            background-color:#3ed4f3;
+            color:white;
+        }
+
+        .withdraw {
+            background-color:#f44336;
+            color:white;
+        }
+
+        .msg {
+            margin-top:10px;
+            font-size:14px;
+            color:red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="bank-box">
+    <h2>Everyone Bank</h2>
+
+    <div class="balance">
+        Balance: ₹<span id="balance">0</span>
+    </div>
+
+    <input type="number" id="amount" placeholder="Enter amount">
+
+    <button class="deposit" onclick="deposit()">Deposit</button>
+    <button class="withdraw" onclick="withdraw()">Withdraw</button>
+
+    <div class="msg" id="message"></div>
+</div>
+
+<script>
+    let balance = 0;
+
+    function deposit() {
+        let amt = document.getElementById("amount").value;
+        amt = Number(amt);
+
+        if (amt <= 0) {
+            showMessage("Enter valid amount");
+            return;
+        }
+
+        balance = balance + amt;
+        updateBalance();
+        showMessage("Deposit successful", "cyan");
+    }
+
+    function withdraw() {
+        let amt = document.getElementById("amount").value;
+        amt = Number(amt);
+
+        if (amt <= 0) {
+            showMessage("Enter valid amount");
+            return;
+        }
+
+        if (amt > balance) {
+            showMessage("Insufficient balance");
+            return;
+        }
+
+        balance = balance - amt;
+        updateBalance();
+        showMessage("Withdrawal successful", "green");
+    }
+
+    function updateBalance() {
+        document.getElementById("balance").innerText = balance;
+        document.getElementById("amount").value = "";
+    }
+
+    function showMessage(text, color = "red") {
+        let msg = document.getElementById("message");
+        msg.innerText = text;
+        msg.style.color = color;
+    }
+</script>
+
+</body>
+</html>
